@@ -65,7 +65,22 @@ static bool EventWatch(void* userdata, SDL_Event* event)
 		engine::VideoSubsystem::Current->RenderUpdate();
 	}
 	return true;
-};
+}
+
+static bool EventWatchNonEngineWindow(void* userdata, SDL_Event* event)
+{
+	auto win = (SysWindow*)userdata;
+	if (event->window.windowID != SDL_GetWindowID(win->SDLWindow))
+	{
+		return true;
+	}
+	if (event->type == SDL_EVENT_WINDOW_RESIZED)
+	{
+		win->Parent->OnResized();
+		win->Parent->RedrawInternal();
+	}
+	return true;
+}
 
 kui::systemWM::SysWindow* kui::systemWM::NewWindow(
 	Window* Parent, Vec2ui Size, Vec2ui Pos, std::string Title, Window::WindowFlag Flags)
@@ -145,9 +160,13 @@ kui::systemWM::SysWindow* kui::systemWM::NewWindow(
 
 #if WINDOWS
 
-	if (OutWindow->IsMain && engine::Engine::Instance)
+	if (OutWindow->IsEngineWindow && engine::Engine::Instance)
 	{
 		SDL_AddEventWatch(EventWatch, OutWindow);
+	}
+	else if (OutWindow->IsMain)
+	{
+		SDL_AddEventWatch(EventWatchNonEngineWindow, OutWindow);
 	}
 
 #endif
