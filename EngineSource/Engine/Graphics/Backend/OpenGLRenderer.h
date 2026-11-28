@@ -245,6 +245,7 @@ namespace engine::graphics
 		bool SupportsUniformBuffer() final override;
 		bool SupportsGLSL430() final override;
 		VertexArrayData* CreateTransformVertexData(Transform* Data, size_t Count) final override;
+		void OnUIDrawn() final override;
 
 		OpenGLDrawCommand CurrentCommand = OpenGLDrawCommand(this);
 

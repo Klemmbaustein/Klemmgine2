@@ -219,6 +219,14 @@ VertexArrayData* engine::graphics::OpenGLRenderer::CreateTransformVertexData(Tra
 	return new OpenGLVertexArrayData(Data, Count);
 }
 
+void engine::graphics::OpenGLRenderer::OnUIDrawn()
+{
+	ActiveTextureSlot = 32;
+	ActiveTextureObject = UINT32_MAX;
+	ActiveFramebuffer = UINT32_MAX;
+	CurrentShaderProgram = UINT32_MAX;
+}
+
 static void GLAPIENTRY MessageCallback(
 	GLenum source, GLenum type, GLuint id, GLenum severity,
 	GLsizei length, const GLchar* message, const void* userParam)

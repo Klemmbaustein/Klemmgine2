@@ -155,6 +155,7 @@ void engine::graphics::CascadedShadows::BindUniforms(DrawCommand* Pass, ShaderOb
 	if (!ShouldRender())
 	{
 		Target->SetInt(Target->GetUniformLocation("u_drawShadows"), 0);
+		Pass->BindTexture("u_shadowMaps", nullptr);
 		return;
 	}
 	Target->SetInt(Target->GetUniformLocation("u_drawShadows"), 1);

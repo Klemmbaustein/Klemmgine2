@@ -61,6 +61,7 @@ static bool EventWatch(void* userdata, SDL_Event* event)
 	{
 		win->Parent->OnResized();
 		win->Parent->RedrawInternal();
+		engine::VideoSubsystem::Current->Renderer->OnUIDrawn();
 		engine::VideoSubsystem::Current->RenderUpdate();
 	}
 	return true;

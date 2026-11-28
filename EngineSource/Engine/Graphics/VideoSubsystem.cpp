@@ -227,6 +227,7 @@ void engine::VideoSubsystem::Update()
 	{
 		Engine::Instance->ShouldQuit = true;
 	}
+	Renderer->OnUIDrawn();
 
 	Popup::UpdatePopups();
 	UICanvas::UpdateAll();
