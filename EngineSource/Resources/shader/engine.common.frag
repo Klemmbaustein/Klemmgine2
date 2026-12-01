@@ -149,8 +149,8 @@ float getShadowStrength()
 	}
 
 	float bias = (1 - (abs(dot(v_normal, u_lightDirection)))) / 25;
-	bias *= 0.015;
-	bias += 0.4 / float(textureSize(u_shadowMaps, 0).x);
+	bias *= 0.015 / (layer + 1);
+	bias += 0.2 / float(textureSize(u_shadowMaps, 0).x);
 	bias *= max(abs(u_shadowBiasModifier) - 0.5, 0.0) * 4 + 1;
 
 	if (u_shadowBiasModifier < -0.9)
