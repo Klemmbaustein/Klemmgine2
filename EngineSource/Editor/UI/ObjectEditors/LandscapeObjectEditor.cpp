@@ -137,8 +137,18 @@ void engine::editor::LandscapeObjectEditor::GrowArea(Vector3 RelativeCoordinates
 
 	for (int64 ix = x - IntRange; ix < x + IntRange; ix++)
 	{
+		if (ix >= Edited->Component->Data->Width * LANDSCAPE_CHUNK_SIZE)
+		{
+			continue;
+		}
+
 		for (int64 iy = y - IntRange; iy < y + IntRange; iy++)
 		{
+			if (iy >= Edited->Component->Data->Height * LANDSCAPE_CHUNK_SIZE)
+			{
+				continue;
+			}
+			
 			if (ix < 0 || iy < 0)
 			{
 				continue;
@@ -146,7 +156,8 @@ void engine::editor::LandscapeObjectEditor::GrowArea(Vector3 RelativeCoordinates
 
 			auto& p = Edited->Component->Data->GetPointAt(ix, iy);
 
-			float DistanceIntensity = std::max(this->BrushSize - Vector3::Distance(Vector3(x, y, 0), Vector3(ix, iy, 0)), 0.0f) / BrushSize;
+			float DistanceIntensity = std::max(this->BrushSize - Vector3::Distance(Vector3(x, y, 0),
+				Vector3(ix, iy, 0)), 0.0f) / BrushSize;
 
 			DistanceIntensity = DistanceIntensity * DistanceIntensity * (3.0f - 2.0 * DistanceIntensity);
 
@@ -175,8 +186,17 @@ void engine::editor::LandscapeObjectEditor::FlattenArea(Vector3 RelativeCoordina
 
 	for (int64 ix = x - IntRange; ix < x + IntRange; ix++)
 	{
+		if (ix > Edited->Component->Data->Width * LANDSCAPE_CHUNK_SIZE)
+		{
+			continue;
+		}
 		for (int64 iy = y - IntRange; iy < y + IntRange; iy++)
 		{
+			if (iy > Edited->Component->Data->Height * LANDSCAPE_CHUNK_SIZE)
+			{
+				continue;
+			}
+
 			if (ix < 0 || iy < 0)
 			{
 				continue;
@@ -184,7 +204,8 @@ void engine::editor::LandscapeObjectEditor::FlattenArea(Vector3 RelativeCoordina
 
 			auto& p = Edited->Component->Data->GetPointAt(ix, iy);
 
-			float DistanceIntensity = std::max(this->BrushSize - Vector3::Distance(Vector3(x, y, 0), Vector3(ix, iy, 0)), 0.0f) / BrushSize;
+			float DistanceIntensity = std::max(this->BrushSize - Vector3::Distance(Vector3(x, y, 0),
+				Vector3(ix, iy, 0)), 0.0f) / BrushSize;
 
 			DistanceIntensity = DistanceIntensity * DistanceIntensity * (3.0f - 2.0 * DistanceIntensity);
 
