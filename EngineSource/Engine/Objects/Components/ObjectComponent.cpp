@@ -51,7 +51,7 @@ void engine::ObjectComponent::Detach(ObjectComponent* c)
 		if (*i == c)
 		{
 			Children.erase(i);
-			c->OnDetached();
+			c->DetachThis();
 			delete c;
 			return;
 		}
