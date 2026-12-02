@@ -21,6 +21,7 @@ namespace engine::editor
 			Select,
 			Shape,
 			Flatten,
+			Smooth,
 		};
 
 		LandscapeEditMode Mode = LandscapeEditMode::Select;
@@ -34,5 +35,9 @@ namespace engine::editor
 
 		void GrowArea(Vector3 RelativeCoordinates);
 		void FlattenArea(Vector3 RelativeCoordinates, bool Held);
+		void SmoothArea(Vector3 RelativeCoordinates, bool Held);
+
+		void ApplyEffectToArea(Vector3 RelativeCoordinates,
+			std::function<void(LandscapePoint&, int64, int64, float)> Function);
 	};
 }
