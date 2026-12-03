@@ -7,6 +7,7 @@
 - Improve performance of AssetRef type by making it read-only and caching some information.
 - UI library code can now see engine asset files.
 - Greatly improved performance on UI library.
+- Removed dependencies on third party WebSockets code, moved HTTP code into separate library.
 
 ### Physics
 
@@ -17,6 +18,7 @@
 - Added particle system and ParticleComponent class.
 - Added instanced rendering system and InstancedMeshComponent class.
 - Improved light falloff calculation for specular highlights on point lights.
+- Improved ordering of lights, prioritizing nearby ones.
 
 ### Script
 
@@ -24,6 +26,7 @@
   de-serialization using reflection.
 - Added `engine::InstancedMeshComponent` class and corresponding functions to load many instances of
   a single 3D mesh.
+- Added `engine::ParticleComponent` for displaying particle effects.
 - Added `SceneObject.setName()` to set names of objects using scripts.
 - Added some more UI bindings functions:
 	- Added `makePopup()` function to turn a UI box into a popup that disappears when it loses focus.
@@ -43,6 +46,8 @@
 - Improved some windowing code to consistently show the system close button in popups when a popup can be closed.
 - Changed some dialogs to be resizable.
 - Added an options window when importing 3D model files, to configure import settings.
+- Added a smooth brush for editing landscape heightmap.
+- Added array debug visualizer.
 
 ### Fixes
 
@@ -52,6 +57,8 @@
   row than another.
 - Fixed a rare race condition in script minimap generation code that would cause the editor to crash.
 - Fixed a crash when visualizing the bounding box of a 3D model that failed to load.
+- Fixed some crashes with drawing landscape.
+- Fixed some bugs related to attaching components to other components.
 
 ## Klemmgine 2.0.0-dev3
 
