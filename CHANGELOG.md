@@ -47,7 +47,6 @@
 - Changed some dialogs to be resizable.
 - Added an options window when importing 3D model files, to configure import settings.
 - Added a smooth brush for editing landscape heightmap.
-- Added array debug visualizer.
 
 ### Fixes
 
