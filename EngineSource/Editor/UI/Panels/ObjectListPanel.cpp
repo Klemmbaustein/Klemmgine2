@@ -240,7 +240,9 @@ void engine::editor::ObjectListPanel::AddListObjects(const std::map<string, List
 				Viewport::Current->ClearSelected();
 
 			if (Obj.From)
+			{
 				Viewport::Current->SelectedObjects.insert(Obj.From);
+			}
 			else if (!Obj.FromScene)
 			{
 				if (Collapsed.contains(Obj.Name))
@@ -251,6 +253,7 @@ void engine::editor::ObjectListPanel::AddListObjects(const std::map<string, List
 				{
 					Collapsed.insert(Obj.Name);
 				}
+				DisplayList();
 			}
 		};
 		Heading->listBox->AddChild(Elem);
