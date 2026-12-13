@@ -275,8 +275,6 @@ void engine::editor::ScriptEditorProvider::Update()
 
 	float Time = HoverTime.Get();
 
-	UpdateAutoComplete();
-
 	if (NewHovered != this->HoveredData || (Time > 0.2f && !GetHoverBox() && HoveredData))
 	{
 		if (NewHovered != this->HoveredData && !GetIsAutoCompleteActive())

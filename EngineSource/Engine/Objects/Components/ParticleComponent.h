@@ -19,6 +19,7 @@ namespace engine
 
 		// Inherited via DrawableComponent
 		void Draw(graphics::Renderer* Render, graphics::Camera* From, graphics::GraphicsScene* In) override;
+		void DrawTransparent(graphics::Renderer* Render, graphics::Camera* From, graphics::GraphicsScene* In) override;
 
 		void Load(AssetRef File);
 		std::shared_ptr<graphics::ParticleData> Data;

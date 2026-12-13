@@ -94,6 +94,7 @@ void engine::editor::EngineTextEditorProvider::GetHighlightsForRange(size_t Begi
 void engine::editor::EngineTextEditorProvider::Update()
 {
 	auto Win = Window::GetActiveWindow();
+	UpdateAutoComplete();
 
 	auto Pos = Win->Input.MousePosition;
 
@@ -273,7 +274,8 @@ void engine::editor::EngineTextEditorProvider::UpdateAutoComplete()
 	auto& Input = Window::GetActiveWindow()->Input;
 	auto& UI = Window::GetActiveWindow()->UI;
 
-	if (IsAutoCompleteActive && (Input.IsKeyDown(Key::ESCAPE) || (Input.IsLMBDown && UI.HoveredBox != HoverBox)))
+	if (IsAutoCompleteActive && (Input.IsKeyDown(Key::ESCAPE) || Input.IsKeyDown(Key::RETURN)
+		|| (Input.IsLMBDown && UI.HoveredBox != HoverBox)))
 	{
 		CloseAutoComplete();
 		ParentEditor->Edit();

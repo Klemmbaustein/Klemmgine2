@@ -94,8 +94,35 @@ void engine::ParticleComponent::Draw(graphics::Renderer* Render, graphics::Camer
 		{
 			std::vector<graphics::Material*> Materials = { i.Data.Material };
 
-			i.InstancesModel->DrawInstanced(Render, In, WorldTransform, From, Materials,
-				DrawBoundingBox, DrawStencil, false, i.MainThreadInstanceCount);
+			if (!i.Data.Material->IsTransparent)
+			{
+				i.InstancesModel->DrawInstanced(Render, In, WorldTransform, From, Materials,
+					DrawBoundingBox, DrawStencil, true, i.MainThreadInstanceCount);
+			}
+		}
+	}
+}
+
+void engine::ParticleComponent::DrawTransparent(graphics::Renderer* Render, graphics::Camera* From,
+	graphics::GraphicsScene* In)
+{
+	if (!Data)
+	{
+		return;
+	}
+
+	std::lock_guard g{ Data->EmittersMutex };
+	for (auto& i : Data->Emitters)
+	{
+		if (i.MainThreadInstanceCount)
+		{
+			std::vector<graphics::Material*> Materials = { i.Data.Material };
+
+			if (i.Data.Material->IsTransparent)
+			{
+				i.InstancesModel->DrawInstanced(Render, In, WorldTransform, From, Materials,
+					DrawBoundingBox, DrawStencil, true, i.MainThreadInstanceCount);
+			}
 		}
 	}
 }
@@ -117,6 +144,7 @@ void engine::ParticleComponent::Load(AssetRef File)
 		{
 			InitializeEmitter(&i);
 		}
+		IsTransparent = true;
 	}
 	catch (SerializeException& e)
 	{
