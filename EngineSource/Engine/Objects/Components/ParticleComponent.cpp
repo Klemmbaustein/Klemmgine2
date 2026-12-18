@@ -97,7 +97,7 @@ void engine::ParticleComponent::Draw(graphics::Renderer* Render, graphics::Camer
 			if (!i.Data.Material->IsTransparent)
 			{
 				i.InstancesModel->DrawInstanced(Render, In, WorldTransform, From, Materials,
-					DrawBoundingBox, DrawStencil, true, i.MainThreadInstanceCount);
+					DrawBoundingBox, DrawStencil, false, i.MainThreadInstanceCount);
 			}
 		}
 	}

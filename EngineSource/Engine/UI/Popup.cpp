@@ -5,6 +5,8 @@
 using namespace kui;
 using namespace engine;
 
+static size_t LastPopupFrame = 0;
+
 engine::Popup::Popup(bool Clear)
 {
 	if (Clear)
@@ -12,6 +14,7 @@ engine::Popup::Popup(bool Clear)
 		Popup::Clear();
 	}
 
+	LastPopupFrame = 0;
 	Current.push_back(this);
 }
 
@@ -60,11 +63,12 @@ void engine::Popup::UpdatePopups()
 		}
 	}
 
-	if (!Current.empty()
+	if (LastPopupFrame > 0 && !Current.empty()
 		&& (((input::IsLMBClicked || input::IsRMBClicked) && !IsHovered)
 			|| input::IsKeyHeld(input::Key::ESCAPE) || !input::ShowMouseCursor))
 	{
 		Clear();
 	}
+	LastPopupFrame++;
 }
 

@@ -132,6 +132,11 @@ static void UIScriptElement_new(InterpretContext* context)
 	context->pushValue(cls.classPtr);
 }
 
+static void UIScriptElement_empty(InterpretContext* context)
+{
+	ClassRef<ScriptUIElement*> cls = context->popValue<RuntimeClass*>();
+}
+
 static void UIScriptElement_getChild(InterpretContext* context)
 {
 	auto type = GenericData(context);
@@ -835,7 +840,10 @@ UIBindings engine::script::ui::AddUIModule(ds::NativeModule& To, ds::NativeModul
 
 	auto ElementType = To.createClass<ScriptUICanvas*>("UIScriptElement", UIBoxType);
 
-	ElementType->baseConstructor = To.addFunction(NativeFunction({}, nullptr, "UIScriptElement.new", &UIScriptElement_new));
+	ElementType->baseConstructor = To.addFunction(NativeFunction({}, nullptr, "UIScriptElement.new",
+		&UIScriptElement_new));
+
+	To.addClassVirtualMethod(ElementType, NativeFunction({}, nullptr, "update", &UIScriptElement_empty), 1);
 
 	To.addClassMethod(ElementType,
 		NativeGenericFunction({ FunctionArgument(StrType, "name") }, { GenericArgument("T", UIBoxType) },

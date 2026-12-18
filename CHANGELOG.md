@@ -22,7 +22,7 @@
 
 ### Script
 
-- Added `engine::serialize::Serialize` interface, which by defaults implements serialization and
+- Added `engine::serialize::Serializable` interface, which by defaults implements serialization and
   de-serialization using reflection.
 - Added `engine::InstancedMeshComponent` class and corresponding functions to load many instances of
   a single 3D mesh.
@@ -46,7 +46,7 @@
 - Improved some windowing code to consistently show the system close button in popups when a popup can be closed.
 - Changed some dialogs to be resizable.
 - Added an options window when importing 3D model files, to configure import settings.
-- Added a smooth brush for editing landscape heightmap.
+- Added a smooth brush for editing landscape heightmaps.
 
 ### Fixes
 

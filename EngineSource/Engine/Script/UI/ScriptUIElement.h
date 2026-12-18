@@ -12,6 +12,8 @@ namespace engine::script::ui
 
 		~ScriptUIElement() override;
 
+		void Tick() override;
+
 		ds::RuntimeClass* ScriptObject = nullptr;
 	};
 }

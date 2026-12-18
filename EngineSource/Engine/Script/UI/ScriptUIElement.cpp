@@ -20,3 +20,11 @@ engine::script::ui::ScriptUIElement::~ScriptUIElement()
 	*reinterpret_cast<ScriptUIElement**>(ScriptObject->getBody()) = nullptr;
 	Scripts->Runtime->baseContext->destruct(ScriptObject);
 }
+
+void engine::script::ui::ScriptUIElement::Tick()
+{
+	kui::markup::UIDynMarkupBox::Tick();
+	auto Scripts = ScriptSubsystem::Instance;
+
+	(void)Scripts->Runtime->baseContext->callVirtualMethodVoid(ScriptObject, 1);
+}
