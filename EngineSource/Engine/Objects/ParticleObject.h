@@ -14,6 +14,8 @@ namespace engine
 
 		PROPERTY(AssetRef, ParticleFile, =, AssetRef::EmptyAsset("prt"));
 
+		void LoadParticle(AssetRef ParticleFile);
+
 		ParticleComponent* Particles = nullptr;
 	};
 }

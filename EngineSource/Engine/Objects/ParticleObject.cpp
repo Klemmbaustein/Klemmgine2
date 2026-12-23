@@ -30,3 +30,9 @@ void engine::ParticleObject::Begin()
 void engine::ParticleObject::Update()
 {
 }
+
+void engine::ParticleObject::LoadParticle(AssetRef ParticleFile)
+{
+	this->ParticleFile = ParticleFile;
+	this->ParticleFile.OnChanged();
+}

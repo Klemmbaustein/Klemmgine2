@@ -177,13 +177,6 @@ if(WIN32)
 else()
 	target_compile_definitions(KlemmgineCore PUBLIC LINUX=1)
 endif()
-if(UNIX)
-	find_package(OpenSSL REQUIRED)
-
-	target_link_libraries(KlemmgineCore PRIVATE OpenSSL::SSL)
-
-	target_compile_definitions(KlemmgineCore PUBLIC ENGINE_WITH_OPENSSL)
-endif()
 
 if(USE_ENGINEMAIN)
 	target_compile_definitions(KlemmgineLib PRIVATE USE_ENGINEMAIN)

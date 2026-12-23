@@ -32,7 +32,6 @@ static void Physics_rayCast(InterpretContext* context)
 	context->pushValue(hit.Hit ? NativeModule::makeClass(hit) : nullptr);
 }
 
-// TODO: Add getHitComponent
 static void HitResult_getHitObject(InterpretContext* context)
 {
 	ClassRef<physics::HitResult> Hit = context->popValue<RuntimeClass*>();
@@ -42,6 +41,23 @@ static void HitResult_getHitObject(InterpretContext* context)
 	if (Obj)
 	{
 		auto Found = script::ScriptSubsystem::Instance->GetClassFromObject<SceneObject>(Obj, script::SceneObject_vTable);
+		context->pushValue<RuntimeClass*>(Found);
+	}
+	else
+	{
+		context->pushValue(nullptr);
+	}
+}
+static void HitResult_getHitComponent(InterpretContext* context)
+{
+	ClassRef<physics::HitResult> Hit = context->popValue<RuntimeClass*>();
+
+	auto Obj = Hit->HitComponent;
+
+	if (Obj)
+	{
+		auto Found = script::ScriptSubsystem::Instance->GetClassFromObject<ObjectComponent>(Obj,
+			script::ObjectComponent_vTable);
 		context->pushValue<RuntimeClass*>(Found);
 	}
 	else
@@ -74,6 +90,7 @@ script::PhysicsBindings engine::script::AddPhysicsModule(ds::NativeModule& To, L
 
 	auto VecType = To.getType("Vector3");
 	ClassType* ObjectType = static_cast<ClassType*>(To.getType("SceneObject"));
+	ClassType* ComponentType = static_cast<ClassType*>(To.getType("ObjectComponent"));
 
 	auto PhysicsLayerType = To.createEnum("Layer");
 	To.addEnumValue(PhysicsLayerType, "layer0", physics::Layer::Layer0);
@@ -117,7 +134,10 @@ script::PhysicsBindings engine::script::AddPhysicsModule(ds::NativeModule& To, L
 		});
 
 	To.addClassMethod(HitResultType, NativeFunction({}, ObjectType->nullable, "getHitObject",
-		HitResult_getHitObject));
+		&HitResult_getHitObject));
+
+	To.addClassMethod(HitResultType, NativeFunction({}, ComponentType->nullable, "getHitComponent",
+		&HitResult_getHitComponent));
 
 	auto PhysicsManagerType = To.createClass<physics::PhysicsManager*>("PhysicsManager");
 

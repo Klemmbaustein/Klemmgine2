@@ -17,3 +17,11 @@ std::vector<string> engine::editor::ParticleAssetType::GetExtensions() const
 {
 	return { "prt" };
 }
+
+SceneObject* engine::editor::ParticleAssetType::SpawnInScene(Vector3 Position, AssetRef Asset, Scene* InScene)
+{
+	ParticleObject* obj = InScene->CreateObject<ParticleObject>(Position);
+	obj->Name = Asset.DisplayName();
+	obj->LoadParticle(Asset);
+	return obj;
+}

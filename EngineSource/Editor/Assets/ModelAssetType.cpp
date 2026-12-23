@@ -19,3 +19,11 @@ std::vector<string> engine::editor::ModelAssetType::GetExtensions() const
 {
 	return { "kmdl" };
 }
+
+SceneObject* engine::editor::ModelAssetType::SpawnInScene(Vector3 Position, AssetRef Asset, Scene* InScene)
+{
+	auto obj = InScene->CreateObject<MeshObject>(Position);
+	obj->Name = Asset.DisplayName();
+	obj->LoadMesh(Asset);
+	return obj;
+}

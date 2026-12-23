@@ -40,30 +40,24 @@ engine::editor::ObjectListPanel::ObjectListPanel()
 
 		SceneObject* NewObject = nullptr;
 
-		if (Dropped.Extension == "kmdl")
+		auto Provider = EditorUI::Instance->GetAssetTypeForExtension(Dropped.Extension);
+
+		if (Provider)
 		{
-			auto obj = Scene::GetMain()->CreateObject<MeshObject>(0);
-			obj->Name = Dropped.DisplayName();
-			obj->LoadMesh(Dropped);
-			Viewport::Current->OnObjectCreated(obj);
-			NewObject = obj;
+			NewObject = Provider->SpawnInScene(Vector3(0), Dropped, Scene::GetMain());
 		}
-		else if (Dropped.Extension == "wav")
+
+		if (NewObject)
 		{
-			auto obj = Scene::GetMain()->CreateObject<SoundObject>(0);
-			obj->Name = Dropped.DisplayName();
-			obj->LoadFile(Dropped);
-			Viewport::Current->OnObjectCreated(obj);
-			NewObject = obj;
+			Viewport::Current->OnObjectCreated(NewObject);
+			Viewport::Current->SelectedObjects.clear();
+			Viewport::Current->SelectedObjects.insert(NewObject);
 		}
 		else
 		{
 			EditorUI::SetStatusMessage("Cannot add an item of type '" + Dropped.Extension + "' into the scene",
 				EditorUI::StatusType::Error);
-			return;
 		}
-		Viewport::Current->SelectedObjects.clear();
-		Viewport::Current->SelectedObjects.insert(NewObject);
 
 	}))
 		->SetSize(UISize::Parent(1))

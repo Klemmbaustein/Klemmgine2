@@ -43,6 +43,8 @@
 #include <Editor/Assets/ScriptAssetType.h>
 #include <Editor/Assets/ShaderAssetType.h>
 #include <Editor/Assets/ParticleAssetType.h>
+#include <Editor/Assets/SoundAssetType.h>
+#include <Editor/Assets/LandscapeAssetType.h>
 using namespace engine::editor;
 using namespace engine::subsystem;
 using namespace engine;
@@ -259,6 +261,8 @@ engine::editor::EditorUI::EditorUI(AssetListProvider* AssetsProvider)
 	AddAssetType(new ScriptAssetType());
 	AddAssetType(new ShaderAssetType());
 	AddAssetType(new ParticleAssetType());
+	AddAssetType(new SoundAssetType());
+	AddAssetType(new LandscapeAssetType());
 
 	ObjectIcons.AddObjectIcon(Asset("Model.png"), MeshObject::ObjectType);
 	ObjectIcons.AddObjectIcon(Asset("Sound.png"), SoundObject::ObjectType);
