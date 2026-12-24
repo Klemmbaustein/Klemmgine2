@@ -92,7 +92,7 @@ namespace engine::script
 		}
 
 		template<typename T>
-		ds::RuntimeClass* GetClassFromObject(T* Object, ds::RuntimeFunction* vTable)
+		ds::RuntimeClass* GetClassFromObject(T* Object, ds::RuntimeFunction* vTable, bool Create = true)
 		{
 			auto found = ScriptObjectMappings.find(Object);
 
@@ -100,6 +100,11 @@ namespace engine::script
 			{
 				found->second->addRef();
 				return found->second;
+			}
+
+			if (!Create)
+			{
+				return nullptr;
 			}
 
 			ds::ClassRef<T*> NewObject = ds::RuntimeClass::allocateClass(sizeof(T*),

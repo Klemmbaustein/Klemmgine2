@@ -76,7 +76,14 @@ static void UIScriptCanvas_empty(InterpretContext* context)
 static void UIScriptCanvas_getRoot(InterpretContext* context)
 {
 	ClassRef<ScriptUICanvas*> cls = context->popValue<RuntimeClass*>();
-	context->pushValue(GetClassFromUIBox(cls.getValue()->MarkupBox, true));
+	if (cls.getValue())
+	{
+		context->pushValue(GetClassFromUIBox(cls.getValue()->MarkupBox, true));
+	}
+	else
+	{
+		context->runtimePanic("UIScriptCanvas.getRoot() called with null canvas");
+	}
 }
 
 static void UIScriptCanvas_sizeToPosition(InterpretContext* context)

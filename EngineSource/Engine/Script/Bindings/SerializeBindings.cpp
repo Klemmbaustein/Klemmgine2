@@ -336,6 +336,26 @@ static void Serialize_parseTextAsset(InterpretContext* context)
 	}
 }
 
+static void Serialize_parseTextFile(InterpretContext* context)
+{
+	auto str = context->popRuntimeString();
+
+	std::stringstream Stream;
+
+	Stream << resource::GetTextFile(str.ptr());
+
+	try
+	{
+		SerializedValue Value = TextSerializer::FromStream(Stream);
+		context->pushValue(MarshalSerializedValue(Value));
+	}
+	catch (SerializeException& e)
+	{
+		Log::Warn(e.what());
+		context->pushValue(nullptr);
+	}
+}
+
 static void Serialize_parseBinaryAsset(InterpretContext* context)
 {
 	auto fmt = context->popRuntimeString();
@@ -386,6 +406,32 @@ static void SerializedValue_writeJsonFile(InterpretContext* context)
 		{
 			JsonSerializer::ToStream(UnMarshalSerializedValue(value.classPtr), OutStream,
 				JsonSerializer::WriteOptions(PrettyPrint));
+		}
+		catch (SerializeException& e)
+		{
+			Log::Warn(e.what());
+		}
+	}
+	catch (std::exception& e)
+	{
+		Log::Warn(e.what());
+	}
+}
+
+static void SerializedValue_writeTextFile(InterpretContext* context)
+{
+	ClassRef<ScriptSerializedValue> value = context->popValue<RuntimeClass*>();
+	auto fileName = context->popRuntimeString();
+
+	try
+	{
+		std::ofstream OutStream = std::ofstream(fileName.ptr());
+
+		OutStream.exceptions(std::ios::failbit | std::ios::badbit);
+
+		try
+		{
+			TextSerializer::ToStream(UnMarshalSerializedValue(value.classPtr).GetObject(), OutStream);
 		}
 		catch (SerializeException& e)
 		{
@@ -675,6 +721,10 @@ SerializeBindings engine::script::AddSerializeModule(ds::NativeModule& To, ds::L
 		{ FunctionArgument(StrType, "filePath"), FunctionArgument(BoolInst, "prettyPrint") },
 		nullptr, "writeJsonFile", &SerializedValue_writeJsonFile));
 
+	Serialize.addClassMethod(out.SerializedValue, NativeFunction(
+		{ FunctionArgument(StrType, "filePath") },
+		nullptr, "writeTextFile", &SerializedValue_writeTextFile));
+
 	auto ObjectValue = Serialize.createClass<ScriptSerializedObject>("SerializedObject", out.SerializedValue);
 	auto ArrayValue = Serialize.createClass<ScriptSerializedArray>("SerializedArray", out.SerializedValue);
 	auto IntValue = Serialize.createClass<ScriptSerializedInt>("SerializedInt", out.SerializedValue);
@@ -813,6 +863,9 @@ SerializeBindings engine::script::AddSerializeModule(ds::NativeModule& To, ds::L
 
 	Serialize.addFunction(NativeFunction({ FunctionArgument(AssetRefTypeInst, "asset") },
 		ObjectValue->nullable, "parseTextAsset", &Serialize_parseTextAsset));
+
+	Serialize.addFunction(NativeFunction({ FunctionArgument(StrType, "filePath") },
+		ObjectValue->nullable, "parseTextFile", &Serialize_parseTextFile));
 
 	Serialize.addFunction(NativeFunction({ FunctionArgument(AssetRefTypeInst, "asset"),
 		FunctionArgument(StrType, "formatIdentifier") },

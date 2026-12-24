@@ -174,7 +174,38 @@ static void Scene_getObjects(InterpretContext* context)
 
 	for (auto& i : TargetScene.getValue()->Objects)
 	{
-		FoundObjects.push_back(script::ScriptSubsystem::Instance->GetClassFromObject<SceneObject>(i, script::SceneObject_vTable));
+		FoundObjects.push_back(script::ScriptSubsystem::Instance->GetClassFromObject<SceneObject>(
+			i, script::SceneObject_vTable));
+	}
+
+	auto outArray = createArray<RuntimeClass*>(FoundObjects.data(), FoundObjects.size(), true);
+	context->pushValue(outArray);
+}
+
+static void Scene_getObjectsByType(InterpretContext* context)
+{
+	auto obj = GenericData(context);
+
+	ClassRef<Scene*> TargetScene = context->popValue<RuntimeClass*>();
+
+	std::vector<RuntimeClass*> FoundObjects;
+
+	for (auto& i : TargetScene.getValue()->Objects)
+	{
+		auto found = script::ScriptSubsystem::Instance->GetClassFromObject<SceneObject>(i, script::SceneObject_vTable,
+			false);
+
+		if (!found)
+		{
+			context->destruct(found);
+			continue;
+		}
+
+		if (found->type == obj.id || context->runtime->reflect->isSubclassOf(found->type, obj.id))
+		{
+			FoundObjects.push_back(found);
+		}
+
 	}
 
 	auto outArray = createArray<RuntimeClass*>(FoundObjects.data(), FoundObjects.size(), true);
@@ -1123,6 +1154,10 @@ engine::script::EngineModuleData engine::script::RegisterEngineModules(LanguageC
 		NativeFunction({}, ToContext->registry->getArray(ObjectType), "getObjects", &Scene_getObjects));
 
 	EngineModule.addClassMethod(SceneType,
+		NativeGenericFunction({ }, { GenericArgument("T", ObjectType) },
+			ToContext->registry->getArray(GenericArgumentType::getInstance(0, true)), "getObjectsByType", &Scene_getObjectsByType));
+
+	EngineModule.addClassMethod(SceneType,
 		NativeGenericFunction({ FunctionArgument(StrType, "name") }, { GenericArgument("T", ObjectType) },
 			GenericArgumentType::getInstance(0, true)->nullable, "getObjectByName", &Scene_getObjectByName));
 
@@ -1673,8 +1708,4 @@ void engine::script::RegisterComponent(ds::RuntimeClass* Class)
 		Class->vtable = ObjectComponent_vTable;
 	}
 	script::ScriptSubsystem::Instance->RegisterClassForObject(Component.getValue(), Component.classPtr, false);
-}
-
-void engine::script::UpdateWaitTasks()
-{
 }

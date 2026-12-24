@@ -32,6 +32,4 @@ namespace engine::script
 
 	ds::RuntimeClass* CreateSceneObject(Destructible* From);
 	void RegisterComponent(ds::RuntimeClass* Class);
-
-	void UpdateWaitTasks();
 }

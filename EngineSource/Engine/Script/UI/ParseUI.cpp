@@ -49,7 +49,7 @@ UIParseData engine::script::ui::UIFileParser::Parse(ds::ParseContext* Parser)
 		std::vector<kui::stringParse::Line> Result;
 
 		ds::TokenStream Stream;
-		Stream.fromString(String, File, &Parser->errors);
+		Stream.fromString(String, File, &Parser->errors, false);
 
 		while (true)
 		{

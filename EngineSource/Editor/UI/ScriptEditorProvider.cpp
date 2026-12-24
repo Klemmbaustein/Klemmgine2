@@ -436,6 +436,8 @@ std::optional<ScriptEditorProvider::HoverSymbolData> engine::editor::ScriptEdito
 
 			auto Documentation = EditorUI::Instance->Documentation.GetFunction(Fn->name);
 
+			auto found = Context->ScriptService->functions.find(Fn->name);
+
 			if (Documentation)
 			{
 				InfoText.append(Documentation->Description + "\n\n");
@@ -453,6 +455,13 @@ std::optional<ScriptEditorProvider::HoverSymbolData> engine::editor::ScriptEdito
 				if (!Documentation->ReturnValueDescription.empty())
 				{
 					InfoText.append("Returns: " + Documentation->ReturnValueDescription + "\n\n");
+				}
+			}
+			else if (found != Context->ScriptService->functions.end())
+			{
+				if (!found->second.docComment.empty())
+				{
+					InfoText.append(found->second.docComment + "\n\n");
 				}
 			}
 
@@ -790,7 +799,7 @@ void engine::editor::ScriptEditorProvider::UpdateSyntaxHighlight()
 	auto& f = Context->ScriptService->files[EditedFile];
 	for (auto& i : f.functions)
 	{
-		if (i.kind == ScannedFunction::Kind::constructor)
+		if (i.kind == ScannedFunctionUsage::Kind::constructor)
 		{
 			continue;
 		}
