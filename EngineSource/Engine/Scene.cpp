@@ -372,6 +372,11 @@ void engine::Scene::UnloadAsset(const SceneAsset& Target)
 {
 	using namespace engine::graphics;
 
+	if (!Target.LoadedData)
+	{
+		return;
+	}
+
 	if (Target.FileReference.Extension == "kmdl")
 	{
 		GraphicsModel::UnloadModel(Target.FileReference);
