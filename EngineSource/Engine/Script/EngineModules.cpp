@@ -156,8 +156,7 @@ static void Scene_getMainScene(InterpretContext* context)
 
 	if (Main)
 	{
-		ClassRef<Scene*> NewScene = RuntimeClass::allocateClass(sizeof(Scene*), 0, &Scene_vTable);
-		NewScene.getValue() = Main;
+		ClassRef<Scene*> NewScene = script::ScriptSubsystem::Instance->GetClassFromObject<Scene>(Main, &Scene_vTable);
 		context->pushValue(NewScene);
 	}
 	else

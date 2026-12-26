@@ -585,7 +585,8 @@ void engine::editor::ScriptEditorUI::RunSearch()
 {
 	auto Tab = GetSelectedTab();
 
-	if (this->CurrentSearch && (this->CurrentSearch->Query != SearchUI->search->GetText()
+	if (this->CurrentSearch && (SearchMatchCase ? (this->CurrentSearch->Query != SearchUI->search->GetText())
+		: (this->CurrentSearch->Query != str::Lower(SearchUI->search->GetText()))
 		|| SearchMatchCase != CurrentSearch->MatchCase))
 	{
 		delete this->CurrentSearch;
