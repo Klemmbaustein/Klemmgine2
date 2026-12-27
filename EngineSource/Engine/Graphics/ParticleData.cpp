@@ -181,7 +181,7 @@ void engine::graphics::ParticleEmitter::RunStep(float Delta, Transform ViewTrans
 	};
 
 
-	while (NewParticleTimer <= 0 && (SpawnCount < Data.SpawnCount || Data.SpawnCount <= 0))
+	while (IsEnabled && NewParticleTimer <= 0 && (SpawnCount < Data.SpawnCount || Data.SpawnCount <= 0))
 	{
 		std::uniform_real_distribution<float> VelocityRng{ -Data.RotationVelocityRandom, Data.RotationVelocityRandom };
 
@@ -211,5 +211,6 @@ void engine::graphics::ParticleEmitter::Reset()
 	Instances1.clear();
 	Instances2.clear();
 	SpawnCount = 0;
+	IsEnabled = true;
 	MainThreadInstanceCount = 0;
 }

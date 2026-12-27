@@ -72,7 +72,7 @@ engine::VideoSubsystem::VideoSubsystem()
 		w->SetMaximized(!w->GetWindowFullScreen());
 	});
 
-	string WindowsFontPath = "file:C:/Windows/Fonts/seguisb.ttf";
+	string WindowsFontPath = "C:/Windows/Fonts/seguisb.ttf";
 	if (resource::FileExists(WindowsFontPath))
 	{
 		DefaultFontName = WindowsFontPath;

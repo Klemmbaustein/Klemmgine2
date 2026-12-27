@@ -64,6 +64,7 @@ namespace engine::sound
 	struct SoundBuffer
 	{
 		ALuint ALBuffer = 0;
+		std::string FilePath;
 		std::atomic<size_t> References = 1;
 	};
 

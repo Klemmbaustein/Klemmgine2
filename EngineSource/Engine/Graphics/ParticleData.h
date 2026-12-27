@@ -65,6 +65,7 @@ namespace engine::graphics
 		std::mutex EmitterMutex;
 
 		bool IsProcessingEffect = false;
+		bool IsEnabled = true;
 
 		size_t MainThreadInstanceCount = 0;
 		std::atomic<int32> SpawnCount = 0;

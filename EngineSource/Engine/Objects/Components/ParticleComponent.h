@@ -28,6 +28,7 @@ namespace engine
 		void RemoveEmitter(size_t Index);
 
 		void Reset() const;
+		void Stop() const;
 		bool IsPlaying() const;
 		bool DoHotReload = true;
 

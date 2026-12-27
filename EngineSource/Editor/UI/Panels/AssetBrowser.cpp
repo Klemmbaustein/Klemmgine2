@@ -286,8 +286,8 @@ static void ImportItem(engine::string File, engine::string CurrentPath, string E
 	using namespace engine;
 	using namespace engine::editor;
 
-	string Out = CurrentPath + "/" + file::FileName(File);
-	std::filesystem::copy(File, Out);
+	string Out = CurrentPath + file::FileName(File);
+	std::filesystem::copy(File, Out, std::filesystem::copy_options::overwrite_existing);
 	thread::ExecuteOnMainThread([Out]() {
 		resource::ScanForAssets();
 		EditorUI::Instance->OnProjectAssetChanged(AssetRef::FromPath(Out));

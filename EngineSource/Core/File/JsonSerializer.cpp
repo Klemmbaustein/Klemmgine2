@@ -238,7 +238,9 @@ void engine::JsonSerializer::ReadObject(std::vector<SerializedData>& Object, std
 	{
 		if (!TryReadChar(Stream, '"'))
 		{
-			throw SerializeReadException(str::Format("Expected a string key in JSON object. Got %i", GetNextChar(Stream)));
+			int NextChar = GetNextChar(Stream);
+			throw SerializeReadException(str::Format("Expected a string key in JSON object. Got '%c' (id %i)",
+				NextChar, NextChar));
 		}
 		string Name = ReadString(Stream);
 

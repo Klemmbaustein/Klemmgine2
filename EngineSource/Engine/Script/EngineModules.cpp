@@ -204,7 +204,10 @@ static void Scene_getObjectsByType(InterpretContext* context)
 		{
 			FoundObjects.push_back(found);
 		}
-
+		else
+		{
+			context->destruct(found);
+		}
 	}
 
 	auto outArray = createArray<RuntimeClass*>(FoundObjects.data(), FoundObjects.size(), true);
@@ -958,6 +961,22 @@ static void ParticleComponent_load(InterpretContext* context)
 	Component.getValue()->Load(**NewAsset);
 }
 
+static void ParticleComponent_reset(InterpretContext* context)
+{
+	ClassRef<ParticleComponent*> Component = context->popValue<RuntimeClass*>();
+	CHECK_COMPONENT(Component);
+
+	Component.getValue()->Reset();
+}
+
+static void ParticleComponent_stop(InterpretContext* context)
+{
+	ClassRef<ParticleComponent*> Component = context->popValue<RuntimeClass*>();
+	CHECK_COMPONENT(Component);
+
+	Component.getValue()->Stop();
+}
+
 #pragma endregion
 
 #pragma region Log
@@ -1153,7 +1172,7 @@ engine::script::EngineModuleData engine::script::RegisterEngineModules(LanguageC
 		NativeFunction({}, ToContext->registry->getArray(ObjectType), "getObjects", &Scene_getObjects));
 
 	EngineModule.addClassMethod(SceneType,
-		NativeGenericFunction({ }, { GenericArgument("T", ObjectType) },
+		NativeGenericFunction({}, { GenericArgument("T", ObjectType) },
 			ToContext->registry->getArray(GenericArgumentType::getInstance(0, true)), "getObjectsByType", &Scene_getObjectsByType));
 
 	EngineModule.addClassMethod(SceneType,
@@ -1596,6 +1615,14 @@ engine::script::EngineModuleData engine::script::RegisterEngineModules(LanguageC
 	EngineModule.addClassMethod(ParticleComponentType,
 		NativeFunction({ FunctionArgument(Assets.AssetRef, "image") },
 			nullptr, "load", &ParticleComponent_load));
+
+	EngineModule.addClassMethod(ParticleComponentType,
+		NativeFunction({},
+			nullptr, "reset", &ParticleComponent_reset));
+
+	EngineModule.addClassMethod(ParticleComponentType,
+		NativeFunction({},
+			nullptr, "stop", &ParticleComponent_stop));
 
 	EngineModule.addFunction(
 		NativeFunction({},

@@ -189,6 +189,14 @@ void engine::ParticleComponent::Reset() const
 	}
 }
 
+void engine::ParticleComponent::Stop() const
+{
+	for (auto& i : Data->Emitters)
+	{
+		i.IsEnabled = false;
+	}
+}
+
 bool engine::ParticleComponent::IsPlaying() const
 {
 	for (auto& i : Data->Emitters)

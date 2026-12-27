@@ -181,14 +181,37 @@ SoundBuffer* engine::sound::SoundContext::LoadSoundEffect(string Path)
 
 	if (!Data)
 	{
+		delete File;
 		return nullptr;
 	}
 
 	SoundBuffer* NewBuffer = new SoundBuffer();
 
-	NewBuffer->ALBuffer;
-
 	std::lock_guard g{ SoundUpdateMutex };
+	resource::AssetListeners[Path].Add(NewBuffer, [this, Path, NewBuffer] {
+
+		IBinaryStream* File = resource::GetBinaryFile(Path);
+
+		if (!File)
+		{
+			return;
+		}
+
+		auto Data = Sources[0]->ParseSoundFile(File);
+
+		if (!Data)
+		{
+			delete File;
+			return;
+		}
+		alBufferData(NewBuffer->ALBuffer, GetFormatFromSound(Data),
+			Data->SoundBytes, Data->NumBytes, Data->SampleRate);
+		delete Data;
+		delete File;
+	});
+
+	NewBuffer->FilePath = Path;
+
 	MakeCurrent();
 	alGenBuffers(1, &NewBuffer->ALBuffer);
 
@@ -519,6 +542,11 @@ void engine::sound::SoundContext::FreeSoundEffect(SoundBuffer* Buffer)
 				break;
 			}
 		}
+		if (!Buffer->FilePath.empty())
+		{
+			resource::RemoveListener(Buffer);
+		}
+
 		MakeCurrent();
 		alDeleteBuffers(1, &Buffer->ALBuffer);
 		delete Buffer;
