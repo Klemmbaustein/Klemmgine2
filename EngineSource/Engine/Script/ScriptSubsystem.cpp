@@ -83,7 +83,7 @@ void engine::script::ScriptSubsystem::RegisterCommands(ConsoleSubsystem* System)
 
 	System->AddCommand(console::Command{
 		.Name = "script.breakpoint",
-		.Args = {console::Command::Argument("file", true), console::Command::Argument("line", true)},
+		.Args = { console::Command::Argument("file", true), console::Command::Argument("line", true) },
 		.OnCalled = [this](const console::Command::CallContext& c) {
 
 			string File = c.ProvidedArguments[0];
@@ -159,9 +159,14 @@ void engine::script::ScriptSubsystem::ApplyScriptCommands(ConsoleSubsystem* Cons
 					switch (i)
 					{
 					case StringType::STRING_ID:
+					{
 						auto str = ctx.ProvidedArguments[it++];
-						Runtime->baseContext->pushRuntimeString({ str.data(), str.size()});
+						Runtime->baseContext->pushRuntimeString({ str.data(), str.size() });
 						break;
+					}
+					default:
+						Log::Critical("Invalid command argument type");
+						return;
 					}
 				}
 
