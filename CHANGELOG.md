@@ -28,6 +28,7 @@
   a single 3D mesh.
 - Added `engine::ParticleComponent` for displaying particle effects.
 - Added `SceneObject.setName()` to set names of objects using scripts.
+- Added `Scene.getObjectsByType<T>()` to get a list of Scene objects with a common super class.
 - Added some more UI bindings functions:
 	- Added `makePopup()` function to turn a UI box into a popup that disappears when it loses focus.
 	- Added `UIBox.updateLayout()` function to immediately re-calculate the layout of UI elements.
@@ -40,6 +41,7 @@
 
 - Internally add a common ScenePreviewElement UI class to preview scenes in some editor views.
 - Improved how the script editor state is saved when closing and re-opening the editor.
+- Added support for doc comments in the script language, currently only for functions.
 - Added an option to view the editor-generated cache files for a project.
 - Added an array visualizer to the script debugger, now each item in an array is displayed.
 - Script tabs are automatically ordered instead of always having the order of when they were opened.

@@ -7,7 +7,6 @@ using namespace engine;
 
 void engine::editor::SoundAssetType::ReloadAsset(AssetRef Asset)
 {
-	// TODO: Implement
 }
 
 void engine::editor::SoundAssetType::Open(EditorUI* With, AssetRef Asset)
