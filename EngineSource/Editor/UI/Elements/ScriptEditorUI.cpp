@@ -11,6 +11,7 @@
 #include <Editor/UI/Windows/SettingsWindow.h>
 #include <Editor/UI/CodeEditorTheme.h>
 #include <Engine/MainThread.h>
+#include <Engine/File/Resource.h>
 #include <kui/App.h>
 #include <algorithm>
 
@@ -266,11 +267,11 @@ engine::editor::ScriptEditorUI::ScriptEditorUI(kui::UIBox* Background, bool IsFl
 	}, ShortcutOptions::AllowInText);
 
 	AddShortcut(Key::LEFT, ShortcutModifiers{ .Ctrl = true }, [this] {
-		SwitchToTab(SelectedTab > 8 ? SelectedTab - 8 : 0);
+		SwitchToTab(SelectedTab > 10 ? SelectedTab - 10 : 0);
 	}, ShortcutOptions::AllowInText);
 
 	AddShortcut(Key::RIGHT, ShortcutModifiers{ .Ctrl = true }, [this] {
-		SwitchToTab(SelectedTab + 8);
+		SwitchToTab(SelectedTab + 10);
 	}, ShortcutOptions::AllowInText);
 
 	AddShortcut(Key::w, ShortcutModifiers{ .Ctrl = true }, [this] {
@@ -294,10 +295,25 @@ engine::editor::ScriptEditorUI::ScriptEditorUI(kui::UIBox* Background, bool IsFl
 	this->ScriptEditorContext::Initialize();
 
 	EditorUI::Instance->AssetsProvider->OnChanged.Add(this, [this] {
+		resource::ScanForAssets();
 		UpdateFilesList([this] {
+			std::set<ScriptEditorProvider*> ClosedTabs;
+
 			for (auto& i : this->Tabs)
 			{
-				i.Provider->UpdateFileData({});
+				if (!resource::FileExists(i.Provider->EditedFile))
+				{
+					ClosedTabs.insert(i.Provider);
+				}
+				else
+				{
+					i.Provider->UpdateFileData({});
+				}
+			}
+
+			for (auto& i : ClosedTabs)
+			{
+				CloseTab(GetTabIndex(i));
 			}
 		}, this->Queue);
 	});
@@ -344,8 +360,10 @@ engine::editor::ScriptEditorUI::~ScriptEditorUI()
 		if (i.MiniMap)
 			delete i.MiniMap;
 		delete i.Editor;
+		resource::RemoveListener(i.Provider);
 		delete i.Provider;
 	}
+
 
 	BreakpointPreview->SetCurrentScrollObject((ScrollObject*)nullptr);
 	delete BreakpointPreview;
@@ -468,6 +486,18 @@ void engine::editor::ScriptEditorUI::LoadEditorServerConnection(ServerConnection
 	}
 }
 
+size_t engine::editor::ScriptEditorUI::GetTabIndex(ScriptEditorProvider* Provider)
+{
+	for (size_t i = 0; i < Tabs.size(); i++)
+	{
+		if (Tabs[i].Provider == Provider)
+		{
+			return i;
+		}
+	}
+	return SIZE_MAX;
+}
+
 void engine::editor::ScriptEditorUI::InsertBreakpoint(ScriptEditorTab* ToTab, size_t Line)
 {
 	auto Icon = new UIBackground(true, 0, Vec3f(1, 0, 0), 12_px);
@@ -496,6 +526,16 @@ void engine::editor::ScriptEditorUI::RemoveBreakpoint(ScriptEditorTab* ToTab, si
 			ScriptSubsystem::Instance->RemoveBreakpoint(File, Line);
 		});
 	}
+}
+
+void engine::editor::ScriptEditorUI::SaveHistoryItem(ScriptEditorProvider* Provider)
+{
+	auto& SelStart = Provider->ParentEditor->SelectionStart;
+
+	SwitchHistory.push_back(SymbolDefinition{
+		.Token = ds::Token("", ds::TokenPos(SelStart.Line, SelStart.Column)),
+		.File = Provider->EditedFile,
+		});
 }
 
 kui::Vec2f engine::editor::ScriptEditorUI::GetBreakpointPosition(kui::UITextEditor* Editor, size_t Line)
@@ -662,7 +702,7 @@ void engine::editor::ScriptEditorUI::OpenTabSwitcher()
 	{
 		auto& i = Tabs[it];
 
-		if (Count >= 8)
+		if (Count >= 10)
 		{
 			Column = nullptr;
 			Count = 0;

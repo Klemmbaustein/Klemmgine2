@@ -76,7 +76,7 @@ element TabSwitcherItem
 
 	child UIButton btn
 	{
-		width = 150px
+		width = 175px
 		color = Background
 		corners = Theme_CornerSize
 		border = Border
@@ -86,8 +86,8 @@ element TabSwitcherItem
 		{
 			text = Name
 			size = 12px
-			wrap = 140px
-			maxWraps = 1
+			wrap = 170px
+			maxWraps = 0
 			padding = 4px
 		}
 	}

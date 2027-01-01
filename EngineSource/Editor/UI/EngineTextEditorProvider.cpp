@@ -74,6 +74,10 @@ engine::editor::EngineTextEditorProvider::EngineTextEditorProvider(std::string F
 
 engine::editor::EngineTextEditorProvider::~EngineTextEditorProvider()
 {
+	if (AutoCompleteBox)
+	{
+		delete AutoCompleteBox;
+	}
 }
 
 void engine::editor::EngineTextEditorProvider::GetHighlightsForRange(size_t Begin, size_t Length)

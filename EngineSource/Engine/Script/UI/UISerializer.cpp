@@ -38,6 +38,10 @@ void engine::script::ui::SerializeUIElement(kui::markup::UIElement* Data, std::v
 			SerializedData("value", i.second.Value),
 			})));
 	}
+	if (!Variables.empty())
+	{
+		OutValues.push_back(SerializedData("vars", Variables));
+	}
 }
 
 void engine::script::ui::SerializeUIProperties(const std::vector<kui::markup::Property>& Properties,
@@ -82,6 +86,23 @@ void engine::script::ui::DeSerializeUIElement(kui::markup::UIElement& ToElement,
 	DeSerializeUIProperties(ToElement.ElementProperties, FromValues.At("props"));
 	DeSerializeUIProperties(ToElement.GlobalProperties, FromValues.At("globalProps"));
 	DeSerializeUIProperties(ToElement.TranslatedProperties, FromValues.At("translatedProps"));
+
+	if (FromValues.Contains("vars"))
+	{
+		auto& Variables = FromValues.At("vars").GetObject();
+		for (auto& i : Variables)
+		{
+			auto Name = i.At("name").GetString();
+			auto Type = i.At("type").GetInt();
+			auto Value = i.At("value").GetString();
+
+			ToElement.Variables.insert({ Name, UIElement::Variable{
+				.Value = Value,
+				.Token = StringToken(Name, 0, 0),
+				.Type = VariableType(Type),
+				} });
+		}
+	}
 
 	auto& Children = FromValues.At("children").GetArray();
 	for (auto& i : Children)

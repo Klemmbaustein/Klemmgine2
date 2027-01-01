@@ -60,7 +60,7 @@ namespace engine::editor
 		void HighlightLine(string File, size_t Line);
 
 		void LoadEditorServerConnection(ServerConnection* Connection);
-
+		size_t GetTabIndex(ScriptEditorProvider* Provider);
 	private:
 		kui::Font* TextFont = nullptr;
 		kui::Font* ScriptFont = nullptr;
@@ -79,6 +79,7 @@ namespace engine::editor
 		TabSwitcher* Switcher = nullptr;
 		SearchContext* CurrentSearch = nullptr;
 		std::vector<TabSwitcherItem*> SwitchItems;
+		std::vector<SymbolDefinition> SwitchHistory;
 
 		bool SearchMatchCase = false;
 		bool SearchGotAnyResults = false;
@@ -105,6 +106,8 @@ namespace engine::editor
 
 		void InsertBreakpoint(ScriptEditorTab* ToTab, size_t Line);
 		void RemoveBreakpoint(ScriptEditorTab* ToTab, size_t Line);
+
+		void SaveHistoryItem(ScriptEditorProvider* Provider);
 
 		string NameFormat;
 		bool Saved = true;
