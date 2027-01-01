@@ -14,7 +14,8 @@ const float TABS_SIZE = 25;
 
 EditorPanel* EditorPanel::DraggedPanel = nullptr;
 bool EditorPanel::DraggingHorizontal = false;
-float EditorPanel::DragStartPosition = 0;
+float EditorPanel::DragStartPosition = 0.0f;
+float EditorPanel::DragStartSize = 0.0f;
 EditorPanel::MoveOperation EditorPanel::Move;
 
 static float IsBetween(float Value, float Min, float Offset)
@@ -512,6 +513,7 @@ void engine::editor::EditorPanel::HandleResizing()
 		DraggedPanel = this;
 		DraggingHorizontal = HoverHorizontal;
 		DragStartPosition = HoverHorizontal ? MousePos.X : MousePos.Y;
+		DragStartSize = SizeFraction;
 	}
 }
 
@@ -527,26 +529,30 @@ void engine::editor::EditorPanel::HandleResizeDrag()
 
 	if (!Win->Input.IsLMBDown)
 	{
-		float NewPos = DraggingHorizontal ? MousePos.X : MousePos.Y;
-		float ParentSize = DraggingHorizontal ? Parent->UsedSize.X : Parent->UsedSize.Y;
-
-		float Difference = (NewPos - DragStartPosition) / ParentSize;
-		SizeFraction += Difference;
-
-		for (int64 i = 0; i < int64(Parent->Children.size() - 1); i++)
-		{
-			if (Parent->Children[i] == this)
-			{
-				Parent->Children[i + 1]->SizeFraction -= Difference;
-				break;
-			}
-		}
-
-		Parent->ShouldUpdate = true;
-
 		DraggedPanel = nullptr;
 		return;
 	}
+
+	float NewPos = DraggingHorizontal ? MousePos.X : MousePos.Y;
+	float ParentSize = DraggingHorizontal ? Parent->UsedSize.X : Parent->UsedSize.Y;
+
+	float MouseDifference = (NewPos - DragStartPosition) / ParentSize;
+
+	float NewSize = std::max(DragStartSize + MouseDifference, 0.1f);
+	float SizeDifference = SizeFraction - NewSize;
+
+	SizeFraction = NewSize;
+
+	for (int64 i = 0; i < int64(Parent->Children.size() - 1); i++)
+	{
+		if (Parent->Children[i] == this)
+		{
+			Parent->Children[i + 1]->SizeFraction += SizeDifference;
+			break;
+		}
+	}
+	Parent->ShouldUpdate = true;
+
 	Win->UI.HoveredBox = nullptr;
 	Win->UI.NewHoveredBox = nullptr;
 	Win->CurrentCursor = DraggingHorizontal ? Window::Cursor::ResizeLeftRight : Window::Cursor::ResizeUpDown;
@@ -742,7 +748,7 @@ void engine::editor::EditorPanel::AddTabFor(EditorPanel* Target, bool Selected)
 	bool IsMaximized = Target == EditorUI::Instance->RootPanel
 		&& Target != EditorUI::Instance->EditorUI::MainRootPanel;
 
-	NewTab->SetTitle(IsMaximized ? Target->Name	+ " (Maximized)" : Target->Name);
+	NewTab->SetTitle(IsMaximized ? Target->Name + " (Maximized)" : Target->Name);
 
 	if (Target != this)
 	{

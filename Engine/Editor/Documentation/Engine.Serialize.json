@@ -68,6 +68,28 @@
       },
       "super": "engine::serialize::SerializedValue"
     },
+    "SerializedObject": {
+      "description": "A serialized key-value object, where each key is a string name and a value is any class deriving from SerializedValue.",
+      "methods": {
+        "at": {
+          "description": "Looks for a key with the given name, returns the associated value if found.",
+          "return": "The value that was found, or null if no value with this key exists in this object.",
+          "returnType": "SerializedValue?",
+          "arguments": {}
+        },
+        "setAt": {
+          "description": "Inserts the given key value pair into the object. If it already exists, it's overwritten.",
+          "arguments": {}
+        }
+      },
+      "members": {
+        "items": {
+          "description": null,
+          "type": "engine::serialize::SerializedKeyValue[]"
+        }
+      },
+      "super": "engine::serialize::SerializedValue"
+    },
     "Serializable": {
       "description": "Interface that lets the using object easily write itself to the SerializedValue classes, to be saved and loaded later. The default method implementations of this interface will check for any members annotated with the [engine::serialize::Serialize] attribute and use them for serialization and de-serialization.",
       "methods": {

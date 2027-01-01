@@ -145,6 +145,7 @@ static void SerializedObject_setAt(InterpretContext* context)
 
 		if (strcmp(Str.ptr(), Name.ptr()) == 0)
 		{
+			context->destruct(Val->Value);
 			Val->Value = Value2.classPtr;
 			return;
 		}

@@ -176,7 +176,8 @@ void engine::editor::ObjectListPanel::DisplayList()
 	Background->RedrawElement();
 }
 
-void engine::editor::ObjectListPanel::AddListObjects(const std::map<string, ListObject>& Objects, size_t Depth, bool& LastWasSelected)
+void engine::editor::ObjectListPanel::AddListObjects(const std::map<string, ListObject>& Objects,
+	size_t Depth, bool& LastWasSelected)
 {
 	for (auto& [_, Obj] : Objects)
 	{
@@ -200,7 +201,8 @@ void engine::editor::ObjectListPanel::AddListObjects(const std::map<string, List
 
 		if (!Obj.FromScene)
 		{
-			Elem->SetIcon(!Obj.From ? EditorUI::Asset("Folder.png") : EditorUI::ObjectIcons.GetObjectIcon(Obj.From->TypeID));
+			Elem->SetIcon(!Obj.From
+				? EditorUI::Asset("Folder.png") : EditorUI::ObjectIcons.GetObjectIcon(Obj.From->TypeID));
 		}
 		else
 		{

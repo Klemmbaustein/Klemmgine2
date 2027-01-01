@@ -417,7 +417,8 @@ void engine::editor::ScriptEditorUI::Update()
 			auto& Input = ParentWindow->Input;
 
 			if (Hovered && Hovered->IsChildOf(Selected->Editor) && !UIScrollBox::IsDraggingScrollBox
-				&& Input.MousePosition.X < Selected->Editor->GetScreenPosition().X + UISize::Pixels(Selected->Editor->LeftMargin).GetScreen().X)
+				&& Input.MousePosition.X < Selected->Editor->GetScreenPosition().X
+				+ UISize::Pixels(Selected->Editor->LeftMargin).GetScreen().X)
 			{
 				size_t Line = Selected->Editor->ScreenToEditor(Input.MousePosition).Line;
 

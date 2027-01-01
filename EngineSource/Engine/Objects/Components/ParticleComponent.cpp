@@ -165,7 +165,7 @@ void engine::ParticleComponent::InitializeEmitter(graphics::ParticleEmitter* Emi
 	}
 }
 
-void engine::ParticleComponent::RemoveEmitter(size_t Index)
+void engine::ParticleComponent::RemoveEmitter(size_t Index) const
 {
 	auto it = Data->Emitters.begin();
 

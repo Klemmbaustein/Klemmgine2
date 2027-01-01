@@ -25,7 +25,7 @@ namespace engine
 		std::shared_ptr<graphics::ParticleData> Data;
 
 		void InitializeEmitter(graphics::ParticleEmitter* Emitter);
-		void RemoveEmitter(size_t Index);
+		void RemoveEmitter(size_t Index) const;
 
 		void Reset() const;
 		void Stop() const;

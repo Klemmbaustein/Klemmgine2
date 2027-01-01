@@ -220,6 +220,13 @@
 						The found object or null if no such object exists in this scene.
 					</return>
 				</getObjectByName>
+				<getObjectsByType generic="T">
+					<where type="T" is="engine::SceneObject"/>
+					<description>
+						Searches for all objects with the given generic type in this scene.
+					</description>
+					<return type="T[]" />
+				</getObjectsByType>
 				<getPhysics>
 					<description>Returns the physics manager of this scene.</description>
 					<return type="engine::PhysicsManager"/>

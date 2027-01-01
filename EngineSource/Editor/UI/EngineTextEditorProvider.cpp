@@ -122,7 +122,8 @@ void engine::editor::EngineTextEditorProvider::Update()
 		OnRightClick();
 	}
 
-	size_t NewSelectionLine = ParentEditor->SelectionEnd.Line != ParentEditor->SelectionStart.Line ? SIZE_MAX : ParentEditor->SelectionEnd.Line;
+	size_t NewSelectionLine = ParentEditor->SelectionEnd.Line != ParentEditor->SelectionStart.Line
+		? SIZE_MAX : ParentEditor->SelectionEnd.Line;
 
 	if (OldSelectionLine != NewSelectionLine)
 	{
@@ -393,7 +394,8 @@ void engine::editor::EngineTextEditorProvider::UpdateAutoCompleteEntries(string 
 
 		bool Selected = it++ == 0;
 
-		auto btn = new UIButton(true, 0, Selected ? EditorUI::Theme.HighlightDark : EditorUI::Theme.Background, [this, i = i]() {
+		auto btn = new UIButton(true, 0, Selected ?
+			EditorUI::Theme.HighlightDark : EditorUI::Theme.Background, [this, i = i]() {
 			ParentEditor->Edit();
 			InsertCompletion(i);
 			CloseAutoComplete();

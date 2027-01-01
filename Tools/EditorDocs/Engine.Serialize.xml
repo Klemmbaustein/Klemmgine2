@@ -90,6 +90,32 @@
 				</value>
 			</members>
 		</SerializedFloat>
+		<SerializedObject super="engine::serialize::SerializedValue">
+			<description>
+				A serialized key-value object, where each key is a string name and a value is
+				any class deriving from SerializedValue.
+			</description>
+			<members>
+				<items type="engine::serialize::SerializedKeyValue[]">
+					A list of key-value pairs in this objects.
+				</items>
+			</members>
+			<methods>
+				<at>
+					<description>
+						Looks for a key with the given name, returns the associated value if found.
+					</description>
+					<return type="SerializedValue?">
+						The value that was found, or null if no value with this key exists in this object.
+					</return>
+				</at>
+				<setAt>
+					<description>
+						Inserts the given key value pair into the object. If it already exists, it's overwritten.
+					</description>
+				</setAt>
+			</methods>
+		</SerializedObject>
 		<Serializable>
 			<description>
 				Interface that lets the using object easily write itself to the SerializedValue classes,

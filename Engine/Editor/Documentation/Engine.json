@@ -182,6 +182,12 @@
             "name": "The name of the object to search for."
           }
         },
+        "getObjectsByType": {
+          "description": "Searches for all objects with the given type in this scene.",
+          "return": null,
+          "returnType": "T[]",
+          "arguments": {}
+        },
         "getPhysics": {
           "description": "Returns the physics manager of this scene.",
           "return": null,

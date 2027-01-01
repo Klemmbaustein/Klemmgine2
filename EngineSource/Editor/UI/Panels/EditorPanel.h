@@ -150,7 +150,6 @@ namespace engine::editor
 		void ClearParent();
 
 	protected:
-
 		bool CanClose = true;
 		size_t SelectedTab = 0;
 
@@ -159,6 +158,7 @@ namespace engine::editor
 		static EditorPanel* DraggedPanel;
 		static bool DraggingHorizontal;
 		static float DragStartPosition;
+		static float DragStartSize;
 
 		bool IsHovered();
 		void UpdateFocusState();
